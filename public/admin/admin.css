@@ -940,3 +940,96 @@ html, body {
     font-size: 16px; /* يمنع تكبير الشاشة التلقائي في iPhone عند الكتابة */
   }
 }
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+
+  .pos-topbar,
+  .toolbar-card,
+  .stat-tile,
+  .order-card,
+  .adm-item-card,
+  .settings-card,
+  .adm-modal-card {
+    max-width: 100%;
+  }
+
+  .pos-topbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .tab-panel {
+    padding: 12px;
+  }
+
+  .toolbar-card {
+    padding: 12px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .sub-pill {
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+  }
+
+  .orders-grid,
+  .open-tables-grid,
+  .admin-items-grid,
+  .settings-grid,
+  .pos-modal-split,
+  .two-cols {
+    grid-template-columns: 1fr !important;
+  }
+
+  .table-card {
+    overflow-x: auto;
+  }
+
+  .adm-inp,
+  .btn-amber,
+  .btn-forest,
+  .btn-outline,
+  .btn-danger-sm {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .adm-modal-bg {
+    padding: 10px;
+  }
+
+  .adm-modal-card {
+    padding: 14px;
+    border-radius: 18px;
+    max-height: 92dvh;
+  }
+}

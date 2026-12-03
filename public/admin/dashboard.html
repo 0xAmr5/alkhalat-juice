@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin.css?v=8" />
+  <link rel="stylesheet" href="./admin.css?v=9" />
 </head>
 <body>
 
@@ -59,8 +59,8 @@
       </div>
 
       <div class="sidebar-footer">
-        <a href="../home/home.html" class="side-link-btn">الصفحة الرئيسية</a>
-        <a href="../menu/menu.html" target="_blank" rel="noopener noreferrer" class="side-link-btn">فتح المنيو المباشر ↗</a>
+        <a href="/home" class="side-link-btn">الصفحة الرئيسية</a>
+        <a href="/menu" target="_blank" rel="noopener noreferrer" class="side-link-btn">فتح المنيو المباشر ↗</a>
         <button type="button" id="logout-btn" class="side-logout-btn">تسجيل الخروج</button>
       </div>
     </aside>
@@ -106,7 +106,6 @@
         </div>
       </section>
 
-      <!-- 1. الطلبات الواردة -->
       <section id="tab-orders" class="tab-panel">
         <div id="waiter-calls-box" class="waiter-alerts-wrap hidden"></div>
 
@@ -124,7 +123,6 @@
         <div id="orders-grid" class="orders-grid"></div>
       </section>
 
-      <!-- 2. الترابيزات والباركود -->
       <section id="tab-tables" class="tab-panel hidden">
         <div class="toolbar-card">
           <div>
@@ -151,7 +149,6 @@
         <div id="qr-cards-grid" class="qr-grid"></div>
       </section>
 
-      <!-- 3. إدارة المنيو والأسعار -->
       <section id="tab-menu" class="tab-panel hidden">
         <div class="toolbar-card">
           <div class="menu-filter-bar">
@@ -164,7 +161,6 @@
         <div id="admin-items-list" class="admin-items-grid"></div>
       </section>
 
-      <!-- 4. العروض والباقات -->
       <section id="tab-offers" class="tab-panel hidden">
         <div class="toolbar-card">
           <div>
@@ -177,7 +173,6 @@
         <div id="admin-offers-list" class="admin-items-grid"></div>
       </section>
 
-      <!-- 5. التقارير والمبيعات -->
       <section id="tab-reports" class="tab-panel hidden">
         <div class="toolbar-card">
           <div>
@@ -230,12 +225,11 @@
         </div>
       </section>
 
-      <!-- 6. تصميم المنيو والإعدادات -->
       <section id="tab-appearance" class="tab-panel hidden">
         <div class="toolbar-card">
           <div>
             <strong>تصميم المنيو وإعدادات الحساب والتوصيل</strong>
-            <small style="display:block;color:var(--ink-muted);">تحكم في شكل المنيو، طباعة المنيو PDF، وتصفير الحسابات</small>
+            <small style="display:block;color:var(--ink-muted);">تحكم في شكل المنيو، عدد الترابيزات، طباعة المنيو PDF، وتصفير الحسابات</small>
           </div>
           <button type="button" id="save-settings-btn" class="btn-amber">حفظ إعدادات المنيو</button>
         </div>
@@ -248,6 +242,9 @@
 
             <label class="f-lbl">رسوم خدمة التوصيل الافتراضية (ج.م)</label>
             <input type="number" id="set-delivery-fee" class="adm-inp" min="0" />
+
+            <label class="f-lbl">عدد الترابيزات المتاحة في الصالة</label>
+            <input type="number" id="set-tables-count" class="adm-inp" min="1" max="200" value="12" />
 
             <label class="f-lbl">وضع إضاءة المنيو</label>
             <select id="set-dark-mode" class="adm-inp">
@@ -306,7 +303,6 @@
     </div>
   </div>
 
-  <!-- مودال تصفير الحسابات بباسورد -->
   <div id="reset-accounts-modal" class="adm-modal-bg hidden no-print">
     <div class="adm-modal-card" style="max-width:420px;">
       <div class="adm-modal-head">
@@ -327,7 +323,6 @@
     </div>
   </div>
 
-  <!-- مودال كاشير متكامل (دليفري أو صالة) -->
   <div id="pos-order-modal" class="adm-modal-bg hidden no-print">
     <div class="adm-modal-card" style="max-width:780px;">
       <div class="adm-modal-head">
@@ -385,7 +380,6 @@
     </div>
   </div>
 
-  <!-- مودال إضافة/تعديل صنف -->
   <div id="item-modal" class="adm-modal-bg hidden no-print">
     <div class="adm-modal-card">
       <div class="adm-modal-head">
@@ -434,7 +428,6 @@
     </div>
   </div>
 
-  <!-- مودال إضافة/تعديل عرض -->
   <div id="offer-modal" class="adm-modal-bg hidden no-print">
     <div class="adm-modal-card">
       <div class="adm-modal-head">
@@ -467,6 +460,6 @@
 
   <div id="print-area" class="print-only"></div>
 
-  <script type="module" src="./admin.js?v=8"></script>
+  <script type="module" src="./admin.js?v=9"></script>
 </body>
 </html>

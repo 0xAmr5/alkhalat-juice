@@ -6,6 +6,8 @@ import {
   serverTimestamp, query, orderBy
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+document.documentElement.style.visibility = "hidden";
+
 const ACCOUNTS_RESET_PASSWORD = "2026";
 
 let DEFAULT_CATEGORIES = [];
@@ -38,8 +40,9 @@ try {
 
 onAuthStateChanged(auth, (user) => {
   if (!user) {
-    window.location.href = "./login.html";
+    window.location.replace("/login");
   } else {
+    document.documentElement.style.visibility = "visible";
     const emailInp = document.getElementById("cred-new-email");
     if (emailInp && !emailInp.value) emailInp.value = user.email || "";
   }
@@ -47,7 +50,7 @@ onAuthStateChanged(auth, (user) => {
 
 document.getElementById("logout-btn").onclick = async () => {
   await signOut(auth);
-  window.location.href = "./login.html";
+  window.location.replace("/login");
 };
 
 const sidebar = document.getElementById("pos-sidebar");
@@ -83,6 +86,7 @@ let firstOrdersLoad = true;
 let currentSettings = {
   shopName: "الخلاط X — ديماً فريش",
   deliveryFee: 20,
+  tablesCount: 12,
   menuTheme: "theme-1",
   brandColor: "#D97706",
   darkMode: "auto"
@@ -297,7 +301,6 @@ function renderOrders() {
   });
 }
 
-/* ===== طباعة الريسيت الفخم ===== */
 function printReceipt(ord) {
   const printArea = document.getElementById("print-area");
   const isTable = ord.orderType === "table" || Number(ord.tableNumber) > 0;
@@ -372,7 +375,6 @@ function printReceipt(ord) {
   window.print();
 }
 
-/* ===== مودال تسجيل طلب كامل من الكاشير (دليفري أو صالة) ===== */
 let posOrderMode = "delivery";
 let posCart = [];
 
@@ -559,7 +561,6 @@ document.getElementById("pos-order-form").onsubmit = async (e) => {
   }
 };
 
-/* ===== الترابيزات المفتوحة والباركود ===== */
 function renderOpenTables() {
   const grid = document.getElementById("open-tables-grid");
   const openTableOrders = allOrders.filter(
@@ -659,7 +660,15 @@ function generateQrCards() {
   const grid = document.getElementById("qr-cards-grid");
   grid.replaceChildren();
 
-  const baseMenuUrl = `${window.location.origin}/menu/menu.html`;
+  if (nums.length) {
+    const maxNum = Math.max(...nums);
+    if (maxNum > Number(currentSettings.tablesCount || 0)) {
+      currentSettings.tablesCount = maxNum;
+      setDoc(doc(db, "settings", "general"), { tablesCount: maxNum }, { merge: true }).catch(() => {});
+    }
+  }
+
+  const baseMenuUrl = `${window.location.origin}/menu`;
 
   nums.forEach((n) => {
     const targetUrl = `${baseMenuUrl}?table=${n}`;
@@ -963,12 +972,15 @@ document.getElementById("save-settings-btn").onclick = async () => {
   currentSettings.shopName = document.getElementById("set-shop-name").value.trim() || "الخلاط X — ديماً فريش";
   currentSettings.deliveryFee = Number(document.getElementById("set-delivery-fee").value || 0);
   currentSettings.darkMode = document.getElementById("set-dark-mode").value;
+  const tablesInp = document.getElementById("set-tables-count");
+  if (tablesInp) {
+    currentSettings.tablesCount = Math.max(1, parseInt(tablesInp.value || "12", 10));
+  }
 
   await setDoc(doc(db, "settings", "general"), currentSettings, { merge: true });
   alert("تم حفظ إعدادات وتصميم المنيو بنجاح!");
 };
 
-/* ===== طباعة المنيو PDF الفخم (محدث تلقائياً بآخر بيانات المنيو والعروض) ===== */
 document.getElementById("print-luxury-menu-pdf-btn").onclick = () => {
   const printArea = document.getElementById("print-area");
   const logoUrl = new URL("../assets/logo.jpg", window.location.href).href;
@@ -1051,7 +1063,6 @@ document.getElementById("print-luxury-menu-pdf-btn").onclick = () => {
   window.print();
 };
 
-/* ===== تصفير الحسابات والطلبات بباسورد ===== */
 const resetModal = document.getElementById("reset-accounts-modal");
 const resetPassInp = document.getElementById("reset-master-password");
 const confirmResetBtn = document.getElementById("confirm-reset-accounts-btn");
@@ -1096,7 +1107,6 @@ confirmResetBtn.onclick = async () => {
   }
 };
 
-/* ===== تغيير يوزر وباسورد لوحة التحكم ===== */
 document.getElementById("cred-new-phone").oninput = (e) => {
   e.target.value = e.target.value.replace(/\D/g, "").slice(0, 11);
 };
@@ -1214,6 +1224,8 @@ onSnapshot(doc(db, "settings", "general"), (snap) => {
   document.getElementById("set-shop-name").value = currentSettings.shopName;
   document.getElementById("set-delivery-fee").value = currentSettings.deliveryFee;
   document.getElementById("set-dark-mode").value = currentSettings.darkMode;
+  const tablesInp = document.getElementById("set-tables-count");
+  if (tablesInp) tablesInp.value = currentSettings.tablesCount || 12;
   document.querySelectorAll("#brand-color-swatches .swatch-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.color === currentSettings.brandColor);
   });

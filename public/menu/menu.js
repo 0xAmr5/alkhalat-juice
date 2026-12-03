@@ -17,8 +17,9 @@ try {
 }
 
 const urlParams = new URLSearchParams(window.location.search);
-const tableParam = parseInt(urlParams.get("table") || "0", 10);
-const isTableMode = !isNaN(tableParam) && tableParam > 0;
+const hasTableQuery = urlParams.has("table");
+const rawTableVal = (urlParams.get("table") || "").trim();
+const parsedTableNum = /^[1-9][0-9]*$/.test(rawTableVal) ? parseInt(rawTableVal, 10) : NaN;
 
 let categories = [...DEFAULT_CATEGORIES];
 let items = [...DEFAULT_ITEMS];
@@ -31,10 +32,58 @@ let toastTimer = null;
 let appSettings = {
   shopName: "الخلاط X — ديماً فريش",
   deliveryFee: 20,
+  tablesCount: 12,
   menuTheme: "theme-1",
   brandColor: "#D97706",
   darkMode: "auto"
 };
+
+function getMaxTablesCount() {
+  const count = Number(appSettings.tablesCount || appSettings.maxTables || 12);
+  return Number.isInteger(count) && count > 0 ? count : 12;
+}
+
+function getTableState() {
+  if (!hasTableQuery) {
+    return { isTable: false, isValid: true, tableNumber: 0 };
+  }
+  const maxTables = getMaxTablesCount();
+  const valid = Number.isInteger(parsedTableNum) && parsedTableNum >= 1 && parsedTableNum <= maxTables;
+  return {
+    isTable: true,
+    isValid: valid,
+    tableNumber: valid ? parsedTableNum : 0
+  };
+}
+
+function buildBrandPlaceholderSvg(label = "") {
+  const safeText = String(label || "الخلاط X").slice(0, 18);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#183612"/>
+        <stop offset="100%" stop-color="#2B5820"/>
+      </linearGradient>
+    </defs>
+    <rect width="320" height="200" fill="url(#g)"/>
+    <circle cx="275" cy="35" r="55" fill="#D97706" fill-opacity="0.22"/>
+    <circle cx="40" cy="175" r="65" fill="#FBBF24" fill-opacity="0.14"/>
+    <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" fill="#FBBF24" font-family="Cairo, sans-serif" font-weight="900" font-size="22">${safeText}</text>
+  </svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function createItemPlaceholderHtml() {
+  return `
+    <div class="item-placeholder-box" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+        <path d="M8 2h8l1 5H7l1-5z"></path>
+        <path d="M6 7h12l-1.2 13a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"></path>
+        <path d="M12 2v5"></path>
+      </svg>
+    </div>
+  `;
+}
 
 function showToast(msg) {
   const toast = document.getElementById("toast-banner");
@@ -42,7 +91,7 @@ function showToast(msg) {
   toast.textContent = msg;
   toast.classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.add("hidden"), 2400);
+  toastTimer = setTimeout(() => toast.classList.add("hidden"), 2500);
 }
 
 function isValidEgyptPhone(phone) {
@@ -109,19 +158,51 @@ document.getElementById("theme-mode-toggle").onclick = () => {
 function setupTableModeUI() {
   const banner = document.getElementById("table-session-banner");
   const tableLbl = document.getElementById("table-number-label");
+  const waiterBtn = document.getElementById("call-waiter-btn");
   const deliveryWrap = document.getElementById("delivery-fields-wrap");
   const modalTitle = document.getElementById("modal-order-title");
   const modalSub = document.getElementById("modal-order-subtitle");
   const barMode = document.getElementById("cart-bar-mode");
   const feeRow = document.getElementById("delivery-fee-row");
+  const sendBtn = document.getElementById("send-order-btn");
 
-  if (isTableMode) {
+  const tState = getTableState();
+
+  if (tState.isTable && !tState.isValid) {
     banner.classList.remove("hidden");
-    tableLbl.textContent = `أنت الآن على ترابيزة #${tableParam}`;
+    banner.style.background = "#FEF2F2";
+    banner.style.borderColor = "#DC2626";
+    tableLbl.style.color = "#B91C1C";
+    tableLbl.textContent = "امسح الـ QR اللي على الترابيزة";
+    if (waiterBtn) waiterBtn.classList.add("hidden");
     deliveryWrap.classList.add("hidden");
-    modalTitle.textContent = `سلة طلبات ترابيزة #${tableParam}`;
+    modalTitle.textContent = "رقم الترابيزة غير صحيح";
+    modalSub.textContent = "امسح الـ QR اللي على الترابيزة لإتمام الطلب";
+    barMode.textContent = "امسح الـ QR اللي على الترابيزة";
+    feeRow.classList.add("hidden");
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.textContent = "امسح الـ QR اللي على الترابيزة";
+    }
+    return;
+  }
+
+  banner.style.background = "";
+  banner.style.borderColor = "";
+  tableLbl.style.color = "";
+  if (sendBtn) {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "تأكيد وإرسال الطلب";
+  }
+
+  if (tState.isTable && tState.isValid) {
+    banner.classList.remove("hidden");
+    tableLbl.textContent = `أنت الآن على ترابيزة #${tState.tableNumber}`;
+    if (waiterBtn) waiterBtn.classList.remove("hidden");
+    deliveryWrap.classList.add("hidden");
+    modalTitle.textContent = `سلة طلبات ترابيزة #${tState.tableNumber}`;
     modalSub.textContent = "سيصل طلبك مباشرة إلى الكاشير";
-    barMode.textContent = `ترابيزة #${tableParam}`;
+    barMode.textContent = `ترابيزة #${tState.tableNumber}`;
     feeRow.classList.add("hidden");
   } else {
     banner.classList.add("hidden");
@@ -197,6 +278,13 @@ function renderOffers() {
   });
 }
 
+function isCustomImage(url) {
+  const clean = String(url || "").trim();
+  if (!clean) return false;
+  if (clean.includes("logo.jpg") || clean.includes("logo.png")) return false;
+  return true;
+}
+
 function renderMenu() {
   const root = document.getElementById("menu-sections");
   const emptyBox = document.getElementById("empty-search-box");
@@ -229,11 +317,12 @@ function renderMenu() {
 
     const banner = document.createElement("div");
     banner.className = "cat-section-banner";
-    const bannerImg = cat.imageUrl || cat.bannerUrl || cat.image || "../assets/logo.jpg";
+    const rawCatImg = cat.imageUrl || cat.bannerUrl || cat.image || "";
+    const bannerImg = isCustomImage(rawCatImg) ? rawCatImg : buildBrandPlaceholderSvg(cat.name);
     banner.innerHTML = `
       <img src="${bannerImg}" alt="${cat.name}" loading="lazy" />
       <div>
-        <strong style="font-size:1.18rem;font-weight:900;display:block;">${cat.name}</strong>
+        <strong style="font-size:1.15rem;font-weight:900;display:block;">${cat.name}</strong>
         ${cat.subtitle ? `<small style="font-size:0.8rem;opacity:0.9;">${cat.subtitle}</small>` : ""}
       </div>
       <span class="count-chip">${catItems.length} صنف</span>
@@ -247,17 +336,20 @@ function renderMenu() {
       const hasLarge = Number(it.priceLarge) > 0;
       const labelS = it.sizeSmallLabel || "M";
       const labelL = it.sizeLargeLabel || "L";
+      const hasImg = isCustomImage(it.imageUrl);
 
       const card = document.createElement("article");
       card.className = "item-box-card";
       card.innerHTML = `
         <div class="item-card-top">
-          <div>
+          <div style="min-width:0;flex:1;">
             ${it.featured ? `<span class="featured-star">★ الأكثر طلباً</span>` : ""}
-            <strong style="display:block;font-size:1.02rem;font-weight:900;line-height:1.35;">${it.name}</strong>
-            ${it.description ? `<p style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;line-height:1.5;">${it.description}</p>` : ""}
+            <strong style="display:block;font-size:1.02rem;font-weight:900;line-height:1.4;word-break:break-word;">${it.name}</strong>
+            ${it.description ? `<p style="font-size:0.82rem;color:var(--ink-muted);margin-top:4px;line-height:1.5;">${it.description}</p>` : ""}
           </div>
-          ${it.imageUrl ? `<img src="${it.imageUrl}" alt="${it.name}" class="item-thumb" loading="lazy" />` : ""}
+          ${hasImg
+            ? `<img src="${it.imageUrl}" alt="${it.name}" class="item-thumb" loading="lazy" onerror="this.outerHTML='${createItemPlaceholderHtml().replace(/\n/g, "").replace(/"/g, "&quot;")}'" />`
+            : createItemPlaceholderHtml()}
         </div>
 
         <div class="size-btns-row ${hasLarge ? "" : "single"}">
@@ -312,9 +404,10 @@ function addToCart(entry) {
 }
 
 function updateCartUI() {
+  const tState = getTableState();
   const totalCount = cart.reduce((s, i) => s + i.qty, 0);
   const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  const deliveryFee = isTableMode ? 0 : Number(appSettings.deliveryFee || 0);
+  const deliveryFee = tState.isTable ? 0 : Number(appSettings.deliveryFee || 0);
   const grandTotal = subTotal + (totalCount > 0 ? deliveryFee : 0);
 
   const floatBar = document.getElementById("floating-cart-bar");
@@ -329,14 +422,14 @@ function updateCartUI() {
     const row = document.createElement("div");
     row.style.cssText = "display:flex;justify-content:space-between;align-items:center;background:var(--bg-subtle);border:1.5px solid var(--border-soft);border-radius:14px;padding:10px 12px;gap:10px;";
     row.innerHTML = `
-      <div>
-        <strong style="display:block;font-size:0.94rem;">${item.name}</strong>
+      <div style="min-width:0;flex:1;">
+        <strong style="display:block;font-size:0.95rem;word-break:break-word;">${item.name}</strong>
         <small style="color:var(--ink-muted);font-weight:800;">${item.price} ج × ${item.qty} = ${item.price * item.qty} ج.م</small>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <button type="button" data-inc="1" style="width:30px;height:30px;border-radius:9px;border:1.5px solid var(--border-soft);background:var(--bg-card);color:var(--ink-main);font-weight:900;cursor:pointer;">+</button>
-        <strong style="min-width:18px;text-align:center;">${item.qty}</strong>
-        <button type="button" data-dec="1" style="width:30px;height:30px;border-radius:9px;border:1.5px solid var(--border-soft);background:var(--bg-card);color:var(--ink-main);font-weight:900;cursor:pointer;">-</button>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <button type="button" data-inc="1" style="width:34px;height:34px;border-radius:10px;border:1.5px solid var(--border-soft);background:var(--bg-card);color:var(--ink-main);font-weight:900;cursor:pointer;">+</button>
+        <strong style="min-width:20px;text-align:center;">${item.qty}</strong>
+        <button type="button" data-dec="1" style="width:34px;height:34px;border-radius:10px;border:1.5px solid var(--border-soft);background:var(--bg-card);color:var(--ink-main);font-weight:900;cursor:pointer;">-</button>
       </div>
     `;
     row.querySelector("[data-inc]").onclick = () => {
@@ -383,6 +476,11 @@ document.getElementById("reset-filter-btn").onclick = () => {
 };
 
 document.getElementById("open-cart-btn").onclick = () => {
+  const tState = getTableState();
+  if (tState.isTable && !tState.isValid) {
+    showToast("امسح الـ QR اللي على الترابيزة");
+    return;
+  }
   updateCartUI();
   document.getElementById("cart-modal").classList.remove("hidden");
 };
@@ -418,15 +516,19 @@ shareLocationBtn.onclick = () => {
 };
 
 document.getElementById("call-waiter-btn").onclick = async () => {
-  if (!isTableMode) return;
+  const tState = getTableState();
+  if (!tState.isTable || !tState.isValid) {
+    showToast("امسح الـ QR اللي على الترابيزة");
+    return;
+  }
   const btn = document.getElementById("call-waiter-btn");
   btn.disabled = true;
   try {
     await addDoc(collection(db, "waiter_calls"), {
-      tableNumber: tableParam,
+      tableNumber: tState.tableNumber,
       createdAt: serverTimestamp()
     });
-    showToast(`تم إرسال نداء للكاشير لترابيزة #${tableParam}`);
+    showToast(`تم إرسال نداء للكاشير لترابيزة #${tState.tableNumber}`);
   } catch {
     showToast("حدث خطأ أثناء إرسال النداء");
   } finally {
@@ -437,6 +539,12 @@ document.getElementById("call-waiter-btn").onclick = async () => {
 };
 
 document.getElementById("send-order-btn").onclick = async () => {
+  const tState = getTableState();
+  if (tState.isTable && !tState.isValid) {
+    showToast("امسح الـ QR اللي على الترابيزة");
+    return;
+  }
+
   if (!cart.length) {
     showToast("السلة فارغة!");
     return;
@@ -446,13 +554,13 @@ document.getElementById("send-order-btn").onclick = async () => {
   const subTotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const note = document.getElementById("order-note").value.trim();
 
-  if (isTableMode) {
+  if (tState.isTable && tState.isValid) {
     sendBtn.disabled = true;
     sendBtn.textContent = "جاري إرسال الطلب...";
     try {
       await addDoc(collection(db, "orders"), {
         orderType: "table",
-        tableNumber: tableParam,
+        tableNumber: tState.tableNumber,
         items: cart,
         deliveryFee: 0,
         totalPrice: subTotal,
@@ -463,7 +571,7 @@ document.getElementById("send-order-btn").onclick = async () => {
       cart = [];
       updateCartUI();
       document.getElementById("cart-modal").classList.add("hidden");
-      showToast(`تم إرسال طلب ترابيزة #${tableParam} للكاشير بنجاح!`);
+      showToast(`تم إرسال طلب ترابيزة #${tState.tableNumber} للكاشير بنجاح!`);
     } catch (err) {
       alert("حدث خطأ أثناء الإرسال: " + err.message);
     } finally {
@@ -568,6 +676,7 @@ onSnapshot(collection(db, "offers"), (snap) => {
 onSnapshot(doc(db, "settings", "general"), (snap) => {
   if (snap.exists()) {
     appSettings = { ...appSettings, ...snap.data() };
+    setupTableModeUI();
     applyAppearanceSettings();
     updateCartUI();
   }
