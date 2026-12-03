@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>لوحة تحكم وكاشير الخلاط X — ديروط</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css?v=8" />
+</head>
+<body>
+
+  <div class="pos-layout no-print">
+    <aside id="pos-sidebar" class="pos-sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <img src="../assets/logo.jpg" alt="الخلاط X" />
+          <div>
+            <strong>الخلاط X</strong>
+            <span>نظام الكاشير والإدارة</span>
+          </div>
+          <button type="button" id="close-sidebar-btn" class="mobile-close-btn">×</button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-tab="orders">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span>الطلبات الواردة</span>
+            <span id="new-orders-badge" class="nav-badge hidden">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="tables">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            <span>الترابيزات والباركود</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            <span>إدارة المنيو والأسعار</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="offers">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>العروض والباقات</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="reports">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>التقارير والمبيعات</span>
+          </button>
+
+          <button type="button" class="nav-item" data-tab="appearance">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>تصميم المنيو والإعدادات</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="../home/home.html" class="side-link-btn">الصفحة الرئيسية</a>
+        <a href="../menu/menu.html" target="_blank" rel="noopener noreferrer" class="side-link-btn">فتح المنيو المباشر ↗</a>
+        <button type="button" id="logout-btn" class="side-logout-btn">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <div class="pos-main">
+      <header class="pos-topbar">
+        <div class="topbar-title-group">
+          <button type="button" id="open-sidebar-btn" class="burger-menu-btn" aria-label="القائمة">☰</button>
+          <div>
+            <h1 id="page-heading">الطلبات الواردة</h1>
+            <small id="today-date-label">مركز التحكم الفوري — فرع ديروط</small>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <button type="button" id="open-pos-order-btn" class="btn-amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" style="vertical-align:middle;margin-left:5px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            تسجيل طلب (دليفري / صالة)
+          </button>
+          <button type="button" id="sound-toggle-btn" class="sound-pill active">
+            <span class="sound-dot"></span>
+            <span id="sound-status-label">التنبيه الصوتي: مفعل</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="stats-strip">
+        <div class="stat-tile amber">
+          <small>طلبات قيد التنفيذ</small>
+          <strong id="stat-active-orders">0</strong>
+        </div>
+        <div class="stat-tile forest">
+          <small>ترابيزات مفتوحة</small>
+          <strong id="stat-open-tables">0</strong>
+        </div>
+        <div class="stat-tile gold">
+          <small>إيراد اليوم المحصّل</small>
+          <strong id="stat-today-sales">0 ج.م</strong>
+        </div>
+        <div class="stat-tile neutral">
+          <small>طلبات مكتملة اليوم</small>
+          <strong id="stat-today-completed">0</strong>
+        </div>
+      </section>
+
+      <!-- 1. الطلبات الواردة -->
+      <section id="tab-orders" class="tab-panel">
+        <div id="waiter-calls-box" class="waiter-alerts-wrap hidden"></div>
+
+        <div class="toolbar-card">
+          <div class="filter-pills">
+            <button type="button" class="sub-pill active" data-order-filter="active">الطلبات الجارية</button>
+            <button type="button" class="sub-pill" data-order-filter="delivery">الدليفري فقط</button>
+            <button type="button" class="sub-pill" data-order-filter="table">الصالة والترابيزات</button>
+            <button type="button" class="sub-pill" data-order-filter="completed">المكتملة</button>
+            <button type="button" class="sub-pill" data-order-filter="all">الكل</button>
+          </div>
+          <input type="search" id="orders-search-inp" class="adm-inp compact" placeholder="بحث بالاسم، الموبايل، أو رقم الترابيزة..." />
+        </div>
+
+        <div id="orders-grid" class="orders-grid"></div>
+      </section>
+
+      <!-- 2. الترابيزات والباركود -->
+      <section id="tab-tables" class="tab-panel hidden">
+        <div class="toolbar-card">
+          <div>
+            <strong>حسابات الترابيزات المفتوحة في الصالة</strong>
+            <small style="display:block;color:var(--ink-muted);">إضافة أصناف مباشرة لأي ترابيزة أو تقفيل الفاتورة وطباعة البون</small>
+          </div>
+          <button type="button" id="open-new-table-bill-btn" class="btn-forest">+ إضافة طلب لترابيزة</button>
+        </div>
+
+        <div id="open-tables-grid" class="open-tables-grid"></div>
+
+        <div class="toolbar-card" style="margin-top:22px;">
+          <div>
+            <strong>توليد وطباعة رموز QR للترابيزات</strong>
+            <small style="display:block;color:var(--ink-muted);">اكتب أرقام الترابيزات (مثال: 1-12 أو 1,4,7,11)</small>
+          </div>
+          <div class="qr-gen-controls">
+            <input type="text" id="qr-tables-input" class="adm-inp compact" value="1-12" />
+            <button type="button" id="generate-qr-btn" class="btn-amber">توليد</button>
+            <button type="button" id="print-qr-btn" class="btn-forest">طباعة الكل</button>
+          </div>
+        </div>
+
+        <div id="qr-cards-grid" class="qr-grid"></div>
+      </section>
+
+      <!-- 3. إدارة المنيو والأسعار -->
+      <section id="tab-menu" class="tab-panel hidden">
+        <div class="toolbar-card">
+          <div class="menu-filter-bar">
+            <input type="search" id="admin-item-search" class="adm-inp" placeholder="ابحث باسم الصنف..." />
+            <select id="admin-cat-filter" class="adm-inp"></select>
+          </div>
+          <button type="button" id="open-add-item-btn" class="btn-amber">+ إضافة صنف جديد</button>
+        </div>
+
+        <div id="admin-items-list" class="admin-items-grid"></div>
+      </section>
+
+      <!-- 4. العروض والباقات -->
+      <section id="tab-offers" class="tab-panel hidden">
+        <div class="toolbar-card">
+          <div>
+            <strong>العروض والباقات الترويجية</strong>
+            <small style="display:block;color:var(--ink-muted);">تظهر في شريط العروض بأعلى المنيو</small>
+          </div>
+          <button type="button" id="open-add-offer-btn" class="btn-amber">+ إضافة عرض جديد</button>
+        </div>
+
+        <div id="admin-offers-list" class="admin-items-grid"></div>
+      </section>
+
+      <!-- 5. التقارير والمبيعات -->
+      <section id="tab-reports" class="tab-panel hidden">
+        <div class="toolbar-card">
+          <div>
+            <strong>سجل المبيعات والإيرادات</strong>
+            <small style="display:block;color:var(--ink-muted);">تصدير ملفات Excel أو طباعة ملخص الحسابات</small>
+          </div>
+          <div class="report-actions">
+            <select id="report-range-select" class="adm-inp compact">
+              <option value="today">مبيعات اليوم</option>
+              <option value="week">آخر 7 أيام</option>
+              <option value="month">هذا الشهر</option>
+              <option value="all">كل الفترات</option>
+            </select>
+            <button type="button" id="export-csv-btn" class="btn-forest">تصدير Excel</button>
+            <button type="button" id="print-report-btn" class="btn-amber">طباعة PDF</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>إجمالي المبيعات</span>
+            <strong id="kpi-total-revenue">0 ج.م</strong>
+          </div>
+          <div class="kpi-card">
+            <span>عدد الطلبات المكتملة</span>
+            <strong id="kpi-orders-count">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>متوسط قيمة الطلب</span>
+            <strong id="kpi-avg-order">0 ج.م</strong>
+          </div>
+          <div class="kpi-card">
+            <span>الصنف الأكثر مبيعاً</span>
+            <strong id="kpi-top-item">—</strong>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table class="sales-table">
+            <thead>
+              <tr>
+                <th>الوقت</th>
+                <th>النوع / العميل</th>
+                <th>الأصناف</th>
+                <th>الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody id="sales-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. تصميم المنيو والإعدادات -->
+      <section id="tab-appearance" class="tab-panel hidden">
+        <div class="toolbar-card">
+          <div>
+            <strong>تصميم المنيو وإعدادات الحساب والتوصيل</strong>
+            <small style="display:block;color:var(--ink-muted);">تحكم في شكل المنيو، طباعة المنيو PDF، وتصفير الحسابات</small>
+          </div>
+          <button type="button" id="save-settings-btn" class="btn-amber">حفظ إعدادات المنيو</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>بيانات المحل والتوصيل</h3>
+            <label class="f-lbl">اسم المحل في المنيو</label>
+            <input type="text" id="set-shop-name" class="adm-inp" />
+
+            <label class="f-lbl">رسوم خدمة التوصيل الافتراضية (ج.م)</label>
+            <input type="number" id="set-delivery-fee" class="adm-inp" min="0" />
+
+            <label class="f-lbl">وضع إضاءة المنيو</label>
+            <select id="set-dark-mode" class="adm-inp">
+              <option value="auto">تلقائي حسب جهاز العميل</option>
+              <option value="light">نهاري (فاتح)</option>
+              <option value="dark">ليلي (داكن)</option>
+            </select>
+
+            <label class="f-lbl">لون الهوية الرئيسي للمنيو</label>
+            <div class="color-swatches" id="brand-color-swatches">
+              <button type="button" class="swatch-btn" data-color="#D97706" style="background:#D97706;" title="مانجو ذهبي"></button>
+              <button type="button" class="swatch-btn" data-color="#1E6B38" style="background:#1E6B38;" title="أخضر فريش"></button>
+              <button type="button" class="swatch-btn" data-color="#DC2626" style="background:#DC2626;" title="فراولة"></button>
+              <button type="button" class="swatch-btn" data-color="#0284C7" style="background:#0284C7;" title="أزرق ثلجي"></button>
+              <button type="button" class="swatch-btn" data-color="#7C2D12" style="background:#7C2D12;" title="شوكولاتة"></button>
+            </div>
+
+            <hr style="margin:14px 0;border:none;border-top:1.5px dashed var(--border-line);" />
+
+            <h3>طباعة المنيو وتصفير الحسابات</h3>
+            <p style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:10px;">
+              تصدير نسخة PDF شيك محدثة تلقائياً بآخر الأسعار، أو مسح كل طلبات التجربة بباسورد.
+            </p>
+            <div style="display:grid;gap:8px;margin-bottom:14px;">
+              <button type="button" id="print-luxury-menu-pdf-btn" class="btn-forest full-w">
+                طباعة المنيو PDF الفخم (مُحدَّث تلقائياً)
+              </button>
+              <button type="button" id="open-reset-accounts-btn" class="btn-danger-sm" style="width:100%;padding:11px;font-size:0.9rem;">
+                تصفير الحسابات والطلبات (بباسورد)
+              </button>
+            </div>
+
+            <hr style="margin:14px 0;border:none;border-top:1.5px dashed var(--border-line);" />
+
+            <h3>تغيير بيانات دخول الكاشير (اليوزر والباسورد)</h3>
+            <form id="credentials-form" class="adm-form">
+              <label class="f-lbl">البريد الإلكتروني الجديد (اختياري)</label>
+              <input type="email" id="cred-new-email" class="adm-inp" placeholder="مثال: 010xxxxxxxx@alkhalat.com" />
+
+              <label class="f-lbl">رقم الموبايل للدخول السريع (11 رقم)</label>
+              <input type="tel" id="cred-new-phone" class="adm-inp" maxlength="11" placeholder="010xxxxxxxx" />
+
+              <label class="f-lbl">كلمة المرور الجديدة (6 أحرف أو أرقام على الأقل)</label>
+              <input type="password" id="cred-new-pass" class="adm-inp" minlength="6" placeholder="••••••••" />
+
+              <button type="submit" id="save-cred-btn" class="btn-forest full-w">تحديث بيانات الدخول</button>
+            </form>
+          </div>
+
+          <div class="settings-card">
+            <h3>قوالب عرض المنيو (10 تصاميم)</h3>
+            <div id="themes-selector-grid" class="themes-grid"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- مودال تصفير الحسابات بباسورد -->
+  <div id="reset-accounts-modal" class="adm-modal-bg hidden no-print">
+    <div class="adm-modal-card" style="max-width:420px;">
+      <div class="adm-modal-head">
+        <strong style="color:#DC2626;">تصفير الحسابات والطلبات</strong>
+        <button type="button" id="close-reset-modal-btn" class="close-btn">×</button>
+      </div>
+      <div class="adm-form">
+        <p style="font-size:0.86rem;color:var(--ink-muted);line-height:1.6;">
+          سيتم مسح جميع الطلبات الواردة، الفواتير، المبيعات، ونداءات الويتر نهائياً مع الحفاظ على أصناف المنيو والعروض والإعدادات كما هي.
+        </p>
+        <label class="f-lbl" for="reset-master-password">أدخل كلمة مرور التصفير *</label>
+        <input type="password" id="reset-master-password" class="adm-inp" placeholder="••••••••" />
+        <div class="two-cols" style="margin-top:8px;">
+          <button type="button" id="confirm-reset-accounts-btn" class="btn-danger-sm" style="padding:11px;font-size:0.92rem;">تأكيد التصفير</button>
+          <button type="button" id="cancel-reset-modal-btn" class="btn-outline">إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال كاشير متكامل (دليفري أو صالة) -->
+  <div id="pos-order-modal" class="adm-modal-bg hidden no-print">
+    <div class="adm-modal-card" style="max-width:780px;">
+      <div class="adm-modal-head">
+        <strong>تسجيل طلب جديد من الكاشير</strong>
+        <button type="button" id="close-pos-order-modal" class="close-btn">×</button>
+      </div>
+
+      <div class="pos-modal-split">
+        <div>
+          <input type="search" id="pos-menu-search" class="adm-inp" placeholder="ابحث باسم الصنف لإضافته..." style="margin-bottom:10px;" />
+          <div id="pos-menu-picker" class="addon-items-scroll" style="max-height:360px;"></div>
+        </div>
+
+        <form id="pos-order-form" class="adm-form" style="background:var(--bg-page);padding:14px;border-radius:16px;border:1px solid var(--border-line);">
+          <div class="two-cols">
+            <button type="button" id="pos-type-delivery" class="btn-amber">طلب دليفري</button>
+            <button type="button" id="pos-type-table" class="btn-outline">طلب صالة (ترابيزة)</button>
+          </div>
+
+          <div id="pos-table-fields" class="hidden">
+            <label class="f-lbl">رقم الترابيزة *</label>
+            <input type="number" id="pos-table-num" class="adm-inp" min="1" value="1" />
+          </div>
+
+          <div id="pos-delivery-fields">
+            <label class="f-lbl">اسم العميل *</label>
+            <input type="text" id="pos-cust-name" class="adm-inp" placeholder="اسم العميل" />
+
+            <label class="f-lbl">رقم الموبايل المصري (11 رقم) *</label>
+            <input type="tel" id="pos-cust-phone" class="adm-inp" maxlength="11" inputmode="numeric" placeholder="010xxxxxxxx" />
+
+            <label class="f-lbl">العنوان بالتفصيل *</label>
+            <input type="text" id="pos-cust-address" class="adm-inp" placeholder="الشارع / علامة مميزة" />
+
+            <label class="f-lbl">رسوم التوصيل (ج.م)</label>
+            <input type="number" id="pos-delivery-fee" class="adm-inp" min="0" value="20" />
+          </div>
+
+          <label class="f-lbl">ملاحظات</label>
+          <input type="text" id="pos-order-note" class="adm-inp" placeholder="بدون ثلج / سكر زيادة..." />
+
+          <div style="margin-top:6px;">
+            <strong style="font-size:0.86rem;">الأصناف المختارة:</strong>
+            <div id="pos-cart-list" style="max-height:135px;overflow-y:auto;display:grid;gap:5px;margin-top:5px;"></div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1.5px solid var(--border-line);">
+            <strong>الإجمالي النهائي:</strong>
+            <strong id="pos-grand-total" style="font-size:1.2rem;color:var(--forest-deep);">0 ج.م</strong>
+          </div>
+
+          <button type="submit" id="pos-submit-order" class="btn-forest full-w">تأكيد الطلب وطباعة البون</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال إضافة/تعديل صنف -->
+  <div id="item-modal" class="adm-modal-bg hidden no-print">
+    <div class="adm-modal-card">
+      <div class="adm-modal-head">
+        <strong id="item-modal-title">إضافة صنف جديد</strong>
+        <button type="button" id="close-item-modal" class="close-btn">×</button>
+      </div>
+      <form id="item-form" class="adm-form">
+        <input type="hidden" id="edit-item-id" />
+        <label class="f-lbl">القسم *</label>
+        <select id="item-cat-select" class="adm-inp" required></select>
+
+        <label class="f-lbl">اسم الصنف *</label>
+        <input type="text" id="item-name-inp" class="adm-inp" required />
+
+        <label class="f-lbl">الوصف والمكونات</label>
+        <input type="text" id="item-desc-inp" class="adm-inp" />
+
+        <div class="two-cols">
+          <div>
+            <label class="f-lbl">السعر الأساسي / M (ج.م) *</label>
+            <input type="number" id="item-price-s" class="adm-inp" min="1" required />
+          </div>
+          <div>
+            <label class="f-lbl">سعر الحجم الكبير / L (اختياري)</label>
+            <input type="number" id="item-price-l" class="adm-inp" min="0" placeholder="0 إذا حجم واحد" />
+          </div>
+        </div>
+
+        <label class="f-lbl">صورة الصنف (اختياري)</label>
+        <input type="file" id="item-img-file" accept="image/*" class="adm-inp" />
+        <input type="hidden" id="item-img-url" />
+        <input type="hidden" id="item-img-public-id" />
+
+        <label class="check-row">
+          <input type="checkbox" id="item-featured-chk" />
+          <span>تمييز في قائمة الأكثر طلباً</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="item-available-chk" checked />
+          <span>متاح للطلب حالياً</span>
+        </label>
+
+        <button type="submit" id="save-item-submit" class="btn-amber full-w">حفظ الصنف</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال إضافة/تعديل عرض -->
+  <div id="offer-modal" class="adm-modal-bg hidden no-print">
+    <div class="adm-modal-card">
+      <div class="adm-modal-head">
+        <strong id="offer-modal-title">إضافة عرض جديد</strong>
+        <button type="button" id="close-offer-modal" class="close-btn">×</button>
+      </div>
+      <form id="offer-form" class="adm-form">
+        <input type="hidden" id="edit-offer-id" />
+        <label class="f-lbl">عنوان العرض *</label>
+        <input type="text" id="offer-title-inp" class="adm-inp" required />
+
+        <label class="f-lbl">تفاصيل العرض</label>
+        <input type="text" id="offer-desc-inp" class="adm-inp" />
+
+        <div class="two-cols">
+          <div>
+            <label class="f-lbl">السعر بعد الخصم *</label>
+            <input type="number" id="offer-price-inp" class="adm-inp" min="1" required />
+          </div>
+          <div>
+            <label class="f-lbl">السعر قبل الخصم</label>
+            <input type="number" id="offer-old-price-inp" class="adm-inp" min="0" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-amber full-w">حفظ العرض</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="print-area" class="print-only"></div>
+
+  <script type="module" src="./admin.js?v=8"></script>
+</body>
+</html>

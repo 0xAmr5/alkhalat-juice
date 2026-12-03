@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "I3BVCKBCNng8hrMm4uJYriNK7nr1";
+    }
+
+    function isValidOrderItem(item) {
+      return item is map
+        && item.keys().hasOnly(['itemId', 'name', 'price', 'qty'])
+        && item.itemId is string && item.itemId.size() > 0 && item.itemId.size() <= 100
+        && item.name is string && item.name.size() > 0 && item.name.size() <= 60
+        && item.price is number && item.price >= 0 && item.price <= 100000
+        && item.qty is int && item.qty >= 1 && item.qty <= 20;
+    }
+
+    match /items/{itemId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /categories/{catId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /orders/{orderId} {
+      allow read, update, delete: if isOwner();
+
+      allow create: if
+        request.resource.data.keys().hasOnly(['tableNumber', 'items', 'note', 'status', 'createdAt'])
+        && request.resource.data.tableNumber is int
+        && request.resource.data.tableNumber >= 1
+        && request.resource.data.tableNumber <= 50
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1
+        && request.resource.data.items.size() <= 30
+        && isValidOrderItem(request.resource.data.items[0])
+        && isValidOrderItem(request.resource.data.items[request.resource.data.items.size() - 1])
+        && request.resource.data.note is string
+        && request.resource.data.note.size() < 200
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
